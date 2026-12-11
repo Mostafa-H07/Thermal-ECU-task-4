@@ -9,6 +9,7 @@
  * Build variants (CMake option LAB5_VARIANT):
  *   pipeline      correct ping-pong
  *   ownership_bug the callback hands over the WRONG half (see BUG 1)
+ *   ordering_bug  Ring_Push publishes head before the record (BUG 2, diag_ring.c)
  *   polling       diag_polling.c instead of this file
  *
  *   Run config: $CMakeCurrentExecutableName$, --build "$CMakeCurrentBuildDir$" --target flash
@@ -396,6 +397,8 @@ const char *DiagAcq_VariantName(void)
 {
 #if defined(LAB5_OWNERSHIP_BUG)
     return "ownership_bug";
+#elif defined(LAB5_ORDERING_BUG)
+    return "ordering_bug";
 #else
     return "pipeline";
 #endif

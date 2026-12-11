@@ -10,6 +10,11 @@
 
 #include "stm32f1xx.h"   /* __DMB() */
 
+#if defined(LAB5_ORDERING_BUG)
+#include "CycleCounter.h"
+#include "diag_config.h"
+#endif
+
 DiagRing diagRing;
 
 bool Ring_Push(DiagRing *r, const DiagRecord *rec)
@@ -20,11 +25,27 @@ bool Ring_Push(DiagRing *r, const DiagRecord *rec)
         r->ovf++;
         return false;
     }
+#if defined(LAB5_ORDERING_BUG)
+    /* BUG 2 (ordering_bug variant): publish FIRST, fill afterwards. Between
+     * the two, the slot still holds the record pushed 16 times ago, and a
+     * higher-priority Telemetry that runs now pops exactly that. The busy
+     * wait widens the window (see ORDERING_BUG_* in diag_config.h); it
+     * spins on the cycle counter so DiagProc never blocks: only a task of
+     * higher priority (or an ISR) can get in. */
+    r->head = head + 1;                      /* 2. Publish...           (WRONG ORDER) */
+    __DMB();
+    const uint32_t windowCycles = ORDERING_BUG_WINDOW_US * (SystemCoreClock / 1000000UL);
+    const uint32_t windowStart = CycleCounter_Now();
+    while ((uint32_t)(CycleCounter_Now() - windowStart) < windowCycles) {
+    }
+    r->slot[head & RING_MASK] = *rec;        /* 1. ...then fill.        (too late) */
+#else
     r->slot[head & RING_MASK] = *rec;        /* 1. Fill the slot... */
     __DMB();                                 /*    ...and make sure it is in memory... */
     r->head = head + 1;                      /* 2. ...before publishing it. If head moved
                                               *    first, Telemetry could preempt us right
                                               *    here and read the slot's OLD record. */
+#endif
     uint32_t occ = head + 1 - tail;          /* tail may have moved since: occ is an
                                               * upper bound, fine for a high-water mark. */
     if (occ > r->hw) {

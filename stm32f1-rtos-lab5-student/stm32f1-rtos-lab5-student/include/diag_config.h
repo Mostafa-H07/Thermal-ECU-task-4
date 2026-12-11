@@ -32,7 +32,43 @@
  * - Equal to SensorRx: both handle the serial link. Time slicing shares the
  *   CPU between them, so neither a long S line nor a burst of RX bytes
  *   starves the other (SensorRx mostly sleeps on its queue anyway). */
-#define DIAG_TELEMETRY_PRIORITY  (tskIDLE_PRIORITY + 2U)
+#define DIAG_TELEMETRY_PRIORITY_NORMAL (tskIDLE_PRIORITY + 2U)
+
+/* ---- ordering_bug variant (LAB5_ORDERING_BUG) --------------------------
+ * Ring_Push publishes head FIRST, busy-waits ORDERING_BUG_WINDOW_US on the
+ * cycle counter (not vTaskDelay: DiagProc keeps the CPU, so only a task of
+ * HIGHER priority can get in), and only then writes the slot. A Telemetry
+ * pass that lands in that window sees head moved, pops the slot, and gets
+ * the record that was left there 16 pushes ago:
+ *   -> one dup (old seq <= last seq), and the real record is never read
+ *      because tail has already passed its slot -> one miss.
+ *
+ * 3-stage experiment (edit the two values below, or override them, e.g.
+ * -DCMAKE_C_FLAGS="-DORDERING_BUG_WINDOW_US=0"):
+ *   stage 1: window 0, Telemetry at its normal priority (2)
+ *            -> expect no dup: nothing can preempt DiagProc in the gap, a
+ *               lower-priority Telemetry only runs once DiagProc blocks.
+ *   stage 2: window 0, Telemetry above DiagProc (tskIDLE_PRIORITY + 4)
+ *            -> expect ~0: the gap is ~1 us, a tick (every 1 ms) almost
+ *               never lands in it.
+ *   stage 3: the defaults (1000 us, above DiagProc)
+ *            -> expect many, each one dup + one miss.
+ * With Telemetry above DiagProc, its long busy-waiting UART sends (the S
+ * line takes ~17 ms, longer than one 16 ms block) can also delay DiagProc
+ * past the DMA's return to a READY half, so skip rises too. That is
+ * expected in this build only. */
+#ifndef ORDERING_BUG_WINDOW_US
+#define ORDERING_BUG_WINDOW_US           1000UL
+#endif
+#ifndef ORDERING_BUG_TELEMETRY_PRIORITY
+#define ORDERING_BUG_TELEMETRY_PRIORITY  (tskIDLE_PRIORITY + 4U)
+#endif
+
+#if defined(LAB5_ORDERING_BUG)
+#define DIAG_TELEMETRY_PRIORITY  ORDERING_BUG_TELEMETRY_PRIORITY
+#else
+#define DIAG_TELEMETRY_PRIORITY  DIAG_TELEMETRY_PRIORITY_NORMAL
+#endif
 #define DIAG_TELEMETRY_PERIOD_MS 5UL      /* Wake-up period: drain + replies. */
 #define DIAG_STATUS_PERIOD_MS    1000UL   /* One S line per second.         */
 /* Stack words. The S line (up to ~330 chars) is formatted in one buffer on
