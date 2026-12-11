@@ -14,7 +14,7 @@ TIM3 --> ADC1 --> DMA ping-pong --> callback --notify--> DiagProc (producer)
                                                   Telemetry (consumer) --> UART --> laptop
 ```
 
-Explanation video: VIDEO_LINK_PLACEHOLDER
+Explanation video: https://drive.google.com/file/d/1lu-RTF18cq48ZP1skFRX_Ur_JUyLfygu/view?usp=sharing
 
 ## Contents
 
