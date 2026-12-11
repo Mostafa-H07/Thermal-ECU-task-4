@@ -1,0 +1,183 @@
+diag_tool on /dev/ttyUSB0 at 115200 baud, saving D lines to ordering_normal.csv.
+Running the 'normal' test for 62 s, then 2 s for a final S line. Ctrl+C to stop early.
+RX (broken line) D,145785,1980,1983,1981,4000,999D,3449,1979,1988,1981,4000,1852
+   !    0.029 s  stale: seq 3434 age 256873 us > 32000 us
+   !    0.049 s  gap: seq 3451 after 3434, 16 missing
+   !    0.109 s  repeated/reordered: seq 3439 after 3454
+   !    0.109 s  stale: seq 3439 age 256874 us > 32000 us
+   !    0.129 s  gap: seq 3456 after 3454, 1 missing
+   !    0.190 s  repeated/reordered: seq 3444 after 3459
+   !    0.190 s  stale: seq 3444 age 256873 us > 32000 us
+   !    0.209 s  gap: seq 3461 after 3459, 1 missing
+   !    0.269 s  repeated/reordered: seq 3449 after 3464
+   !    0.269 s  stale: seq 3449 age 256874 us > 32000 us
+   !    0.289 s  gap: seq 3466 after 3464, 1 missing
+   !    0.349 s  repeated/reordered: seq 3454 after 3469
+   !    0.349 s  stale: seq 3454 age 256873 us > 32000 us
+   !    0.369 s  gap: seq 3471 after 3469, 1 missing
+   !    0.429 s  repeated/reordered: seq 3459 after 3474
+   !    0.429 s  stale: seq 3459 age 256874 us > 32000 us
+   !    0.450 s  gap: seq 3476 after 3474, 1 missing
+   !    0.510 s  repeated/reordered: seq 3464 after 3479
+   !    0.510 s  stale: seq 3464 age 256873 us > 32000 us
+   !    0.529 s  gap: seq 3481 after 3479, 1 missing
+   !    0.589 s  repeated/reordered: seq 3469 after 3484
+   !    0.589 s  stale: seq 3469 age 256874 us > 32000 us
+   !    0.609 s  gap: seq 3486 after 3484, 1 missing
+   !    0.669 s  repeated/reordered: seq 3474 after 3489
+   !    0.669 s  stale: seq 3474 age 256873 us > 32000 us
+   !    0.689 s  gap: seq 3491 after 3489, 1 missing
+   !    0.751 s  repeated/reordered: seq 3479 after 3494
+   !    0.751 s  stale: seq 3479 age 256874 us > 32000 us
+   !    0.769 s  gap: seq 3496 after 3494, 1 missing
+   !    0.829 s  repeated/reordered: seq 3484 after 3499
+   ! (more gaps / repeats / stale records: not printed, see the totals)
+   board ordering_bug: clk=HSE rate=4000 prod=3500 cons=3499 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=746 dup=747 age=261877 cb=115 lat=15014 proc=370 meas=4000 gapmin=15980 gapmax=16018
+    1 s  61 rec/s (expected 62.5)  seq 3494  min 1978 max 1983 avg 1981  rate 4000 Hz | laptop: missing 28 repeated 13 max age 259849 us stale 14 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3562 cons=3562 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=760 dup=760 age=261877 cb=115 lat=15014 proc=370 meas=4000 gapmin=15980 gapmax=16018
+    2 s  63 rec/s (expected 62.5)  seq 3573  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 42 repeated 26 max age 261842 us stale 27 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3625 cons=3624 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=773 dup=774 age=261877 cb=115 lat=15014 proc=370 meas=4000 gapmin=15980 gapmax=16018
+    3 s  62 rec/s (expected 62.5)  seq 3619  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 55 repeated 40 max age 261842 us stale 41 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3687 cons=3687 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=787 dup=787 age=261877 cb=115 lat=15014 proc=370 meas=4000 gapmin=15980 gapmax=16018
+    4 s  63 rec/s (expected 62.5)  seq 3698  min 1978 max 1983 avg 1981  rate 4000 Hz | laptop: missing 69 repeated 53 max age 261851 us stale 54 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3750 cons=3749 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=800 dup=801 age=261877 cb=115 lat=15014 proc=370 meas=4000 gapmin=15980 gapmax=16018
+    5 s  62 rec/s (expected 62.5)  seq 3744  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 82 repeated 67 max age 261851 us stale 68 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3812 cons=3812 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=814 dup=814 age=261877 cb=115 lat=15014 proc=370 meas=4000 gapmin=15980 gapmax=16018
+    6 s  63 rec/s (expected 62.5)  seq 3823  min 1965 max 1983 avg 1980  rate 4000 Hz | laptop: missing 96 repeated 80 max age 261859 us stale 81 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3875 cons=3874 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=827 dup=828 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+    7 s  62 rec/s (expected 62.5)  seq 3869  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 109 repeated 94 max age 261859 us stale 95 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=3937 cons=3937 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=841 dup=841 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+    8 s  63 rec/s (expected 62.5)  seq 3948  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 123 repeated 107 max age 261859 us stale 108 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4000 cons=3999 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=854 dup=855 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+    9 s  62 rec/s (expected 62.5)  seq 3994  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 136 repeated 121 max age 261859 us stale 122 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4062 cons=4062 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=868 dup=868 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   10 s  63 rec/s (expected 62.5)  seq 4073  min 1977 max 1983 avg 1980  rate 4000 Hz | laptop: missing 150 repeated 134 max age 261859 us stale 135 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4125 cons=4124 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=881 dup=882 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   11 s  62 rec/s (expected 62.5)  seq 4119  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 163 repeated 148 max age 261859 us stale 149 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4187 cons=4187 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=895 dup=895 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   12 s  63 rec/s (expected 62.5)  seq 4198  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 177 repeated 161 max age 261876 us stale 162 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4250 cons=4249 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=908 dup=909 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   13 s  62 rec/s (expected 62.5)  seq 4244  min 1978 max 1984 avg 1981  rate 4000 Hz | laptop: missing 190 repeated 175 max age 261876 us stale 176 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4312 cons=4312 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=922 dup=922 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   14 s  63 rec/s (expected 62.5)  seq 4323  min 1980 max 1983 avg 1981  rate 4000 Hz | laptop: missing 204 repeated 188 max age 261876 us stale 189 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4375 cons=4374 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=935 dup=936 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   15 s  62 rec/s (expected 62.5)  seq 4369  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 217 repeated 202 max age 261876 us stale 203 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4437 cons=4437 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=949 dup=949 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   16 s  63 rec/s (expected 62.5)  seq 4448  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 231 repeated 215 max age 261876 us stale 216 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4500 cons=4499 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=962 dup=963 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   17 s  62 rec/s (expected 62.5)  seq 4494  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 244 repeated 229 max age 261876 us stale 230 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4562 cons=4562 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=976 dup=976 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   18 s  63 rec/s (expected 62.5)  seq 4573  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 258 repeated 242 max age 261876 us stale 243 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4625 cons=4624 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=989 dup=990 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   19 s  62 rec/s (expected 62.5)  seq 4619  min 1980 max 1984 avg 1981  rate 4000 Hz | laptop: missing 271 repeated 256 max age 261876 us stale 257 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4687 cons=4687 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1003 dup=1003 age=261877 cb=115 lat=15014 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   20 s  63 rec/s (expected 62.5)  seq 4698  min 1980 max 1983 avg 1981  rate 4000 Hz | laptop: missing 285 repeated 269 max age 261876 us stale 270 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4750 cons=4749 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1016 dup=1017 age=261877 cb=115 lat=15201 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   21 s  62 rec/s (expected 62.5)  seq 4744  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 298 repeated 283 max age 261876 us stale 284 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4812 cons=4812 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1030 dup=1030 age=261877 cb=115 lat=15201 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   22 s  63 rec/s (expected 62.5)  seq 4823  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 312 repeated 296 max age 261876 us stale 297 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4875 cons=4874 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1043 dup=1044 age=261877 cb=115 lat=15201 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   23 s  62 rec/s (expected 62.5)  seq 4869  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 325 repeated 310 max age 261876 us stale 311 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=4937 cons=4937 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1057 dup=1057 age=261877 cb=115 lat=15201 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   24 s  63 rec/s (expected 62.5)  seq 4948  min 1980 max 1983 avg 1981  rate 4000 Hz | laptop: missing 339 repeated 323 max age 261876 us stale 324 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5000 cons=4999 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1070 dup=1071 age=261877 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   25 s  62 rec/s (expected 62.5)  seq 4994  min 1980 max 1983 avg 1981  rate 4000 Hz | laptop: missing 352 repeated 337 max age 261876 us stale 338 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5062 cons=5062 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1084 dup=1084 age=261877 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   26 s  63 rec/s (expected 62.5)  seq 5073  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 366 repeated 350 max age 261876 us stale 351 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5125 cons=5124 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1097 dup=1098 age=261877 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   27 s  62 rec/s (expected 62.5)  seq 5119  min 1980 max 1984 avg 1981  rate 4000 Hz | laptop: missing 379 repeated 364 max age 261876 us stale 365 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5187 cons=5187 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1111 dup=1111 age=261877 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   28 s  63 rec/s (expected 62.5)  seq 5198  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 393 repeated 377 max age 261876 us stale 378 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5250 cons=5249 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1124 dup=1125 age=261877 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   29 s  62 rec/s (expected 62.5)  seq 5244  min 1968 max 1983 avg 1981  rate 4000 Hz | laptop: missing 406 repeated 391 max age 261876 us stale 392 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5312 cons=5312 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1138 dup=1138 age=261877 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   30 s  63 rec/s (expected 62.5)  seq 5323  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 420 repeated 404 max age 261878 us stale 405 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5375 cons=5374 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1151 dup=1152 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   31 s  62 rec/s (expected 62.5)  seq 5369  min 1978 max 1985 avg 1981  rate 4000 Hz | laptop: missing 433 repeated 418 max age 261878 us stale 419 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5437 cons=5437 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1165 dup=1165 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   32 s  63 rec/s (expected 62.5)  seq 5448  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 447 repeated 431 max age 261878 us stale 432 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5500 cons=5499 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1178 dup=1179 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   33 s  62 rec/s (expected 62.5)  seq 5494  min 1980 max 1997 avg 1981  rate 4000 Hz | laptop: missing 460 repeated 445 max age 261878 us stale 446 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5562 cons=5562 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1192 dup=1192 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   34 s  63 rec/s (expected 62.5)  seq 5573  min 1980 max 1983 avg 1981  rate 4000 Hz | laptop: missing 474 repeated 458 max age 261878 us stale 459 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5625 cons=5624 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1205 dup=1206 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   35 s  62 rec/s (expected 62.5)  seq 5619  min 1978 max 1984 avg 1981  rate 4000 Hz | laptop: missing 487 repeated 472 max age 261878 us stale 473 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5687 cons=5687 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1219 dup=1219 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   36 s  63 rec/s (expected 62.5)  seq 5698  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 501 repeated 485 max age 261878 us stale 486 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5750 cons=5749 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1232 dup=1233 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   37 s  62 rec/s (expected 62.5)  seq 5744  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 514 repeated 499 max age 261878 us stale 500 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5812 cons=5812 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1246 dup=1246 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   38 s  63 rec/s (expected 62.5)  seq 5823  min 1978 max 1983 avg 1981  rate 4000 Hz | laptop: missing 528 repeated 512 max age 261878 us stale 513 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5875 cons=5874 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1259 dup=1260 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   39 s  62 rec/s (expected 62.5)  seq 5869  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 541 repeated 526 max age 261878 us stale 527 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=5937 cons=5937 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1273 dup=1273 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   40 s  63 rec/s (expected 62.5)  seq 5948  min 1979 max 1985 avg 1981  rate 4000 Hz | laptop: missing 555 repeated 539 max age 261878 us stale 540 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6000 cons=5999 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1286 dup=1287 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   41 s  62 rec/s (expected 62.5)  seq 5994  min 1978 max 1984 avg 1981  rate 4000 Hz | laptop: missing 568 repeated 553 max age 261878 us stale 554 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6062 cons=6062 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1300 dup=1300 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   42 s  63 rec/s (expected 62.5)  seq 6073  min 1980 max 1994 avg 1981  rate 4000 Hz | laptop: missing 582 repeated 566 max age 261878 us stale 567 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6125 cons=6124 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1313 dup=1314 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   43 s  62 rec/s (expected 62.5)  seq 6119  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 595 repeated 580 max age 261878 us stale 581 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6187 cons=6187 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1327 dup=1327 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   44 s  63 rec/s (expected 62.5)  seq 6198  min 1968 max 1983 avg 1981  rate 4000 Hz | laptop: missing 609 repeated 593 max age 261878 us stale 594 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6250 cons=6249 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1340 dup=1341 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   45 s  62 rec/s (expected 62.5)  seq 6244  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 622 repeated 607 max age 261878 us stale 608 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6312 cons=6312 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1354 dup=1354 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   46 s  63 rec/s (expected 62.5)  seq 6323  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 636 repeated 620 max age 261878 us stale 621 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6375 cons=6374 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1367 dup=1368 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   47 s  62 rec/s (expected 62.5)  seq 6369  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 649 repeated 634 max age 261878 us stale 635 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6437 cons=6437 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1381 dup=1381 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   48 s  63 rec/s (expected 62.5)  seq 6448  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 663 repeated 647 max age 261878 us stale 648 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6500 cons=6499 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1394 dup=1395 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   49 s  62 rec/s (expected 62.5)  seq 6494  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 676 repeated 661 max age 261878 us stale 662 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6562 cons=6562 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1408 dup=1408 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   50 s  63 rec/s (expected 62.5)  seq 6573  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 690 repeated 674 max age 261878 us stale 675 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6625 cons=6624 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1421 dup=1422 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   51 s  62 rec/s (expected 62.5)  seq 6619  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 703 repeated 688 max age 261878 us stale 689 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6687 cons=6687 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1435 dup=1435 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   52 s  63 rec/s (expected 62.5)  seq 6698  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 717 repeated 701 max age 261878 us stale 702 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6750 cons=6749 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1448 dup=1449 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   53 s  62 rec/s (expected 62.5)  seq 6744  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 730 repeated 715 max age 261878 us stale 716 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6812 cons=6812 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1462 dup=1462 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   54 s  63 rec/s (expected 62.5)  seq 6823  min 1980 max 1984 avg 1981  rate 4000 Hz | laptop: missing 744 repeated 728 max age 261878 us stale 729 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6875 cons=6874 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1475 dup=1476 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   55 s  62 rec/s (expected 62.5)  seq 6869  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 757 repeated 742 max age 261878 us stale 743 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=6937 cons=6937 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1489 dup=1489 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   56 s  63 rec/s (expected 62.5)  seq 6948  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 771 repeated 755 max age 261878 us stale 756 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7000 cons=6999 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1502 dup=1503 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   57 s  63 rec/s (expected 62.5)  seq 7011  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 785 repeated 769 max age 261878 us stale 770 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7062 cons=7062 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1516 dup=1516 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   58 s  62 rec/s (expected 62.5)  seq 7073  min 1980 max 1984 avg 1981  rate 4000 Hz | laptop: missing 798 repeated 782 max age 261878 us stale 783 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7125 cons=7124 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1529 dup=1530 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   59 s  63 rec/s (expected 62.5)  seq 7136  min 1978 max 1984 avg 1981  rate 4000 Hz | laptop: missing 812 repeated 796 max age 261878 us stale 797 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7187 cons=7187 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1543 dup=1543 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   60 s  62 rec/s (expected 62.5)  seq 7198  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 825 repeated 809 max age 261878 us stale 810 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7250 cons=7249 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1556 dup=1557 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   61 s  63 rec/s (expected 62.5)  seq 7261  min 1978 max 1984 avg 1981  rate 4000 Hz | laptop: missing 839 repeated 823 max age 261878 us stale 824 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7312 cons=7312 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1570 dup=1570 age=261878 cb=115 lat=15218 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   62 s  62 rec/s (expected 62.5)  seq 7323  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 852 repeated 836 max age 261878 us stale 837 broken 1
+Test time over, waiting 2 s for a final S line.
+   board ordering_bug: clk=HSE rate=4000 prod=7375 cons=7374 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1583 dup=1584 age=261878 cb=115 lat=15276 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   63 s  63 rec/s (expected 62.5)  seq 7386  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 866 repeated 850 max age 261878 us stale 851 broken 1
+   board ordering_bug: clk=HSE rate=4000 prod=7437 cons=7437 occ=0 hw=2 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=1597 dup=1597 age=261878 cb=115 lat=15276 proc=759 meas=4000 gapmin=15947 gapmax=16052
+   64 s  62 rec/s (expected 62.5)  seq 7448  min 1980 max 1984 avg 1981  rate 4000 Hz | laptop: missing 879 repeated 863 max age 261878 us stale 864 broken 1
+
+===== normal test result =====
+--- measurements (for the report table) ---
+throughput  (laptop) 62.5 rec/s average over 64.0 s, peak 63 rec/s in one second
+                     2091 B/s average, peak 2107 B/s (D line 33.4 B incl. \r\n)
+backlog hw  (board)  largest 2 during the run, 2 at the end (of 16)
+age         (laptop) max 261878 us, median 3852 us over 3999 records, 864 above 32000 us
+age         (board)  max 261878 us (S line age=)
+jitter      (board)  gapmax - gapmin = 16052 - 15947 = 105 us (last S line)
+losses      (board)  deltas over 64 S lines: ovf +0 miss +851 disc +0 skip +0  (also dmaovr +0 dup +850 own +0)
+losses      (laptop) missing 879, repeated 863, broken lines 1
+--- checks (the limits are guidelines: see the measured values) ---
+  [PASS] data received: 3999 D records, 64 S lines (need >= 1 and >= 2)
+  [FAIL] no missing records (laptop: 879)
+  [FAIL] no repeated records (laptop: 863)
+  [FAIL] max age 261878 us < 32000 us (864 stale)
+  [PASS] high-water 2 < 12
+  [PASS] measured rate 4001 Hz in 3900..4100 (62.51 rec/s x 64 over 63.0 s, first second skipped, laptop clock)
+RESULT normal: FAIL
+Reset the board before each test: its counters are totals since reset.

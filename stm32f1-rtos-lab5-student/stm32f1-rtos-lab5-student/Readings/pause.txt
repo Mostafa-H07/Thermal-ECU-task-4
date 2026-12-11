@@ -1,0 +1,63 @@
+diag_tool on /dev/ttyUSB0 at 115200 baud, saving D lines to pause.csv.
+Running the 'pause' test for 8 s, then 2 s for a final S line. Ctrl+C to stop early.
+RX (broken line) 1983,1981,4000,873
+   board pipeline: clk=HSE rate=4000 prod=62 cons=62 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=4874 cb=108 lat=208 proc=354 meas=0 gapmin=15999 gapmax=16001
+    1 s  62 rec/s (expected 62.5)  seq 72  min 1968 max 1983 avg 1980  rate 4000 Hz | laptop: missing 0 repeated 0 max age 12968 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=125 cons=125 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=12968 cb=115 lat=215 proc=354 meas=4000 gapmin=15999 gapmax=16001
+    2 s  63 rec/s (expected 62.5)  seq 135  min 1979 max 1982 avg 1980  rate 4000 Hz | laptop: missing 0 repeated 0 max age 12968 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=187 cons=187 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=12968 cb=115 lat=215 proc=354 meas=4000 gapmin=15999 gapmax=16001
+    3 s  62 rec/s (expected 62.5)  seq 197  min 1979 max 1983 avg 1980  rate 4000 Hz | laptop: missing 0 repeated 0 max age 13553 us stale 0 broken 1
+TX DIAG PAUSE 1000
+RX ACK DIAG PAUSE 1000
+   board pipeline: clk=HSE rate=4000 prod=250 cons=198 occ=16 hw=16 ovf=36 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=13553 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+    4 s  1 rec/s (expected 62.5)  seq 198  min 1979 max 1982 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 13553 us stale 0 broken 1
+   !    4.022 s  stale: seq 199 age 991854 us > 32000 us
+   !    4.026 s  stale: seq 200 age 980587 us > 32000 us
+   !    4.029 s  stale: seq 201 age 968633 us > 32000 us
+   !    4.034 s  stale: seq 202 age 956643 us > 32000 us
+   !    4.038 s  stale: seq 203 age 945361 us > 32000 us
+   !    4.041 s  stale: seq 204 age 933362 us > 32000 us
+   !    4.045 s  stale: seq 205 age 921382 us > 32000 us
+   !    4.050 s  stale: seq 206 age 909384 us > 32000 us
+   !    4.053 s  stale: seq 207 age 898068 us > 32000 us
+   !    4.057 s  stale: seq 208 age 886078 us > 32000 us
+   !    4.061 s  stale: seq 209 age 874080 us > 32000 us
+   !    4.066 s  stale: seq 210 age 862065 us > 32000 us
+   !    4.069 s  stale: seq 211 age 850783 us > 32000 us
+   !    4.073 s  stale: seq 212 age 838775 us > 32000 us
+   !    4.077 s  stale: seq 213 age 826787 us > 32000 us
+   !    4.081 s  stale: seq 214 age 814788 us > 32000 us
+   !    4.088 s  gap: seq 261 after 214, 46 missing
+   !    4.088 s  stale: seq 261 age 67611 us > 32000 us
+   !    4.093 s  stale: seq 262 age 55508 us > 32000 us
+   !    4.097 s  stale: seq 263 age 43399 us > 32000 us
+   board pipeline: clk=HSE rate=4000 prod=312 cons=312 occ=0 hw=16 ovf=46 dmaovr=0 disc=0 skip=0 own=0 miss=46 dup=0 age=991854 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+    5 s  78 rec/s (expected 62.5)  seq 322  min 1978 max 1982 avg 1981  rate 4000 Hz | laptop: missing 46 repeated 0 max age 991854 us stale 19 broken 1
+   board pipeline: clk=HSE rate=4000 prod=375 cons=375 occ=0 hw=16 ovf=46 dmaovr=0 disc=0 skip=0 own=0 miss=46 dup=0 age=991854 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+    6 s  63 rec/s (expected 62.5)  seq 385  min 1978 max 1982 avg 1980  rate 4000 Hz | laptop: missing 46 repeated 0 max age 991854 us stale 19 broken 1
+   board pipeline: clk=HSE rate=4000 prod=437 cons=437 occ=0 hw=16 ovf=46 dmaovr=0 disc=0 skip=0 own=0 miss=46 dup=0 age=991854 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+    7 s  62 rec/s (expected 62.5)  seq 447  min 1978 max 1982 avg 1980  rate 4000 Hz | laptop: missing 46 repeated 0 max age 991854 us stale 19 broken 1
+   board pipeline: clk=HSE rate=4000 prod=500 cons=500 occ=0 hw=16 ovf=46 dmaovr=0 disc=0 skip=0 own=0 miss=46 dup=0 age=991854 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+    8 s  63 rec/s (expected 62.5)  seq 510  min 1978 max 1983 avg 1980  rate 4000 Hz | laptop: missing 46 repeated 0 max age 991854 us stale 19 broken 1
+Test time over, waiting 2 s for a final S line.
+   board pipeline: clk=HSE rate=4000 prod=562 cons=562 occ=0 hw=16 ovf=46 dmaovr=0 disc=0 skip=0 own=0 miss=46 dup=0 age=991854 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+    9 s  62 rec/s (expected 62.5)  seq 572  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 46 repeated 0 max age 991854 us stale 19 broken 1
+   board pipeline: clk=HSE rate=4000 prod=625 cons=625 occ=0 hw=16 ovf=46 dmaovr=0 disc=0 skip=0 own=0 miss=46 dup=0 age=991854 cb=115 lat=332 proc=426 meas=4000 gapmin=15987 gapmax=16012
+   10 s  63 rec/s (expected 62.5)  seq 635  min 1978 max 1982 avg 1980  rate 4000 Hz | laptop: missing 46 repeated 0 max age 991854 us stale 19 broken 1
+
+===== pause test result =====
+--- measurements (for the report table) ---
+throughput  (laptop) 57.9 rec/s average over 10.0 s, peak 78 rec/s in one second
+                     1838 B/s average, peak 2475 B/s (D line 31.7 B incl. \r\n)
+backlog hw  (board)  largest 16 during the run, 16 at the end (of 16)
+age         (laptop) max 991854 us, median 2874 us over 579 records, 19 above 32000 us
+age         (board)  max 991854 us (S line age=)
+jitter      (board)  gapmax - gapmin = 16012 - 15987 = 25 us (last S line)
+losses      (board)  deltas over 10 S lines: ovf +46 miss +46 disc +0 skip +0  (also dmaovr +0 dup +0 own +0)
+losses      (laptop) missing 46, repeated 0, broken lines 1
+--- checks (the limits are guidelines: see the measured values) ---
+  [PASS] data received: 579 D records, 10 S lines (need >= 1 and >= 2)
+  [PASS] laptop missing 46 == board ovf +46 = 46
+  info: board Telemetry saw miss +46, laptop saw 46 missing, 0 repeated
+RESULT pause: PASS
+Reset the board before each test: its counters are totals since reset.

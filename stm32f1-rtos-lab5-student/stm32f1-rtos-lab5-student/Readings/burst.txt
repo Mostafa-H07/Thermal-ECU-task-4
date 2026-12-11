@@ -1,0 +1,64 @@
+diag_tool on /dev/ttyUSB0 at 115200 baud, saving D lines to burst.csv.
+Running the 'burst' test for 18 s, then 2 s for a final S line. Ctrl+C to stop early.
+RX (broken line) D,4007,1978,1984,1981,4000,3852D,11,1979,1983,1981,4000,4874
+   board pipeline: clk=HSE rate=4000 prod=62 cons=62 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=4874 cb=108 lat=208 proc=354 meas=0 gapmin=15999 gapmax=16001
+    1 s  61 rec/s (expected 62.5)  seq 72  min 1968 max 1982 avg 1980  rate 4000 Hz | laptop: missing 0 repeated 0 max age 12968 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=125 cons=125 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=12968 cb=115 lat=215 proc=354 meas=4000 gapmin=15999 gapmax=16001
+    2 s  63 rec/s (expected 62.5)  seq 135  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 12968 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=187 cons=187 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=12968 cb=115 lat=215 proc=354 meas=4000 gapmin=15999 gapmax=16001
+    3 s  62 rec/s (expected 62.5)  seq 197  min 1979 max 1984 avg 1980  rate 4000 Hz | laptop: missing 0 repeated 0 max age 13553 us stale 0 broken 1
+TX DIAG BURST
+RX ACK DIAG BURST
+   board pipeline: clk=HSE rate=8000 prod=301 cons=301 occ=0 hw=1 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=13553 cb=115 lat=574 proc=1122 meas=4000 gapmin=7973 gapmax=8026
+    4 s  125 rec/s (expected 125.0)  seq 322  min 1977 max 1983 avg 1980  rate 8000 Hz | laptop: missing 0 repeated 0 max age 18594 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=426 cons=426 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=18594 cb=115 lat=574 proc=1122 meas=8000 gapmin=7939 gapmax=8060
+    5 s  125 rec/s (expected 125.0)  seq 447  min 1978 max 1995 avg 1981  rate 8000 Hz | laptop: missing 0 repeated 0 max age 18730 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=551 cons=551 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=18730 cb=115 lat=574 proc=1122 meas=8001 gapmin=7921 gapmax=8078
+    6 s  125 rec/s (expected 125.0)  seq 572  min 1977 max 1984 avg 1980  rate 8000 Hz | laptop: missing 0 repeated 0 max age 18730 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=676 cons=676 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=18730 cb=115 lat=574 proc=1122 meas=8000 gapmin=7921 gapmax=8078
+    7 s  125 rec/s (expected 125.0)  seq 697  min 1979 max 1983 avg 1980  rate 8000 Hz | laptop: missing 0 repeated 0 max age 18730 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=801 cons=801 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=18730 cb=115 lat=574 proc=1122 meas=8001 gapmin=7921 gapmax=8078
+    8 s  125 rec/s (expected 125.0)  seq 822  min 1978 max 1983 avg 1980  rate 8000 Hz | laptop: missing 0 repeated 0 max age 18730 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=926 cons=926 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=18730 cb=115 lat=575 proc=1122 meas=8000 gapmin=7921 gapmax=8078
+    9 s  125 rec/s (expected 125.0)  seq 947  min 1979 max 1983 avg 1980  rate 8000 Hz | laptop: missing 0 repeated 0 max age 18730 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=1051 cons=1051 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=18730 cb=115 lat=575 proc=1122 meas=8000 gapmin=7921 gapmax=8078
+   10 s  124 rec/s (expected 125.0)  seq 1071  min 1979 max 1983 avg 1980  rate 8000 Hz | laptop: missing 0 repeated 0 max age 19041 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=1176 cons=1176 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19041 cb=115 lat=575 proc=1122 meas=8001 gapmin=7921 gapmax=8078
+   11 s  125 rec/s (expected 125.0)  seq 1196  min 1979 max 1984 avg 1981  rate 8000 Hz | laptop: missing 0 repeated 0 max age 19041 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=1301 cons=1301 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19041 cb=115 lat=575 proc=1122 meas=8000 gapmin=7921 gapmax=8078
+   12 s  125 rec/s (expected 125.0)  seq 1321  min 1969 max 1986 avg 1981  rate 8000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=8000 prod=1426 cons=1426 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=575 proc=1122 meas=8000 gapmin=7921 gapmax=8078
+   13 s  125 rec/s (expected 125.0)  seq 1446  min 1979 max 1984 avg 1981  rate 8000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=1500 cons=1500 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=575 proc=1122 meas=8000 gapmin=15957 gapmax=16042
+   14 s  64 rec/s (expected 62.5)  seq 1510  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=1562 cons=1562 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=575 proc=1122 meas=4000 gapmin=15954 gapmax=16046
+   15 s  62 rec/s (expected 62.5)  seq 1572  min 1979 max 1986 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=1625 cons=1625 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=575 proc=1122 meas=4000 gapmin=15954 gapmax=16046
+   16 s  63 rec/s (expected 62.5)  seq 1635  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=1687 cons=1687 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=712 proc=1122 meas=4000 gapmin=15954 gapmax=16046
+   17 s  62 rec/s (expected 62.5)  seq 1697  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=1750 cons=1750 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=712 proc=1122 meas=4000 gapmin=15954 gapmax=16046
+   18 s  63 rec/s (expected 62.5)  seq 1760  min 1979 max 1983 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+Test time over, waiting 2 s for a final S line.
+   board pipeline: clk=HSE rate=4000 prod=1812 cons=1812 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=712 proc=1122 meas=4000 gapmin=15928 gapmax=16071
+   19 s  62 rec/s (expected 62.5)  seq 1822  min 1979 max 1984 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+   board pipeline: clk=HSE rate=4000 prod=1875 cons=1875 occ=0 hw=3 ovf=0 dmaovr=0 disc=0 skip=0 own=0 miss=0 dup=0 age=19118 cb=115 lat=712 proc=1122 meas=4000 gapmin=15928 gapmax=16071
+   20 s  63 rec/s (expected 62.5)  seq 1885  min 1980 max 1983 avg 1981  rate 4000 Hz | laptop: missing 0 repeated 0 max age 19118 us stale 0 broken 1
+
+===== burst test result =====
+--- measurements (for the report table) ---
+throughput  (laptop) 93.8 rec/s average over 20.0 s, peak 125 rec/s in one second
+                     3026 B/s average, peak 4031 B/s (D line 32.2 B incl. \r\n)
+backlog hw  (board)  largest 3 during the run, 3 at the end (of 16)
+age         (laptop) max 19118 us, median 2749 us over 1874 records, 0 above 32000 us
+age         (board)  max 19118 us (S line age=)
+jitter      (board)  gapmax - gapmin = 16071 - 15928 = 143 us (last S line)
+losses      (board)  deltas over 20 S lines: ovf +0 miss +0 disc +0 skip +0  (also dmaovr +0 dup +0 own +0)
+losses      (laptop) missing 0, repeated 0, broken lines 1
+--- checks (the limits are guidelines: see the measured values) ---
+  [PASS] data received: 1874 D records, 20 S lines (need >= 1 and >= 2)
+  [PASS] laptop missing 0 == board ovf +0 + disc +0 + skip +0 = 0
+  info: board Telemetry saw miss +0, laptop saw 0 missing, 0 repeated
+  info: highest rateHz in the D lines 8000 (8000 during BURST)
+RESULT burst: PASS
+Reset the board before each test: its counters are totals since reset.
