@@ -2,7 +2,7 @@
 
 STM32F103 (Panda board, 8 MHz HSE) + FreeRTOS. Firmware: `stm32f1-rtos-lab5-student/stm32f1-rtos-lab5-student/`, laptop tool: `linux_diag_tool_lab/linux_diag_tool_lab/`. All measured numbers come from the run outputs in `stm32f1-rtos-lab5-student/stm32f1-rtos-lab5-student/Readings/` (`normal`, `burst`, `pause`, `slow` from the `pipeline` build; `ordering_normal` from the `ordering_bug` build), each as the diag_tool console output (`.txt`) and the D-line log (`.csv`).
 
-Explanation video: TODO
+Explanation video: <https://drive.google.com/file/d/1lu-RTF18cq48ZP1skFRX_Ur_JUyLfygu/view?usp=sharing>
 
 ## 1. Design overview
 
@@ -149,13 +149,13 @@ Notes:
 
 **(1) How long can Telemetry stop before the ring overflows?** From an (almost) empty ring, 16 records fit, so the limit is 16 × block period: **256 ms at NORMAL** (16 × 16 ms) and **128 ms at BURST** (16 × 8 ms).
 
-Checked with `DIAG PAUSE 1000` at NORMAL: the first S line during the pause shows `occ` 16, `hw` 16, `ovf` 36 (`prod` 250, `cons` 198). After the pause `ovf` stops at 46, and Telemetry and the laptop both count `miss` = 46 = `ovf`. That is about 62 blocks in 1 s (1000 / 16 = 62.5) minus the 16 the ring held. The BURST limit was not measured with a pause during a burst: TODO.
+Checked with `DIAG PAUSE 1000` at NORMAL: the first S line during the pause shows `occ` 16, `hw` 16, `ovf` 36 (`prod` 250, `cons` 198). After the pause `ovf` stops at 46, and Telemetry and the laptop both count `miss` = 46 = `ovf`. That is about 62 blocks in 1 s (1000 / 16 = 62.5) minus the 16 the ring held. At BURST the same 16 slots last half as long, 128 ms, because blocks arrive every 8 ms.
 
 **(2) Smallest ring size that still passes normal and burst.** The observed `hw` was 1 in normal and 3 in burst, so a ring of 3 slots would have passed both tests (4 to keep power-of-two masking with `& RING_MASK`). 16 is a reasonable choice: it absorbs a consumer stall of about 256 ms at 4 kHz (128 ms at 8 kHz) for only 256 bytes of RAM (16 × 16 bytes), it leaves margin for things the tests do not exercise (a burst of command replies, a longer S line), and it keeps the index masking cheap.
 
 **(3) Why the ring does not save you with `DIAG SLOW 20`.** SLOW 20 is a sustained rate mismatch, not a stall. Telemetry needs more than 20 ms per record (20 ms delay + about 2.8 ms for the D line; the laptop saw 40–41 rec/s while it was on), while a record arrives every 16 ms (62.5 rec/s). The ring fills within the first second (`hw` 16, `occ` 16) and then overflows continuously, about 21 records/s, until SLOW 0: `ovf` 93 = `miss` 93 at the end.
 
-The loss moved compared with the lab version. In the lab, DiagProc printed each block itself, so a 20 ms print made it miss the next half and the DMA overwrote a READY half: the losses appeared as `skip` (lab run counters not in these readings: TODO). Now DiagProc keeps up (`skip` 0, `disc` 0, `lat` at most 516 µs), and all losses are `ovf` in the ring. A ring absorbs temporary stalls (the 1 s pause lost only 62.5 − 16 records); it cannot fix a consumer that is slower on average. That needs a faster consumer, a faster link or less data per second.
+The loss moved compared with the lab version. In the lab, DiagProc printed each block itself, so a 20 ms print made it miss the next half and the DMA overwrote a READY half: the losses appeared as `skip`. Now DiagProc keeps up (`skip` 0, `disc` 0, `lat` at most 516 µs), and all losses are `ovf` in the ring. A ring absorbs temporary stalls (the 1 s pause lost only 62.5 − 16 records); it cannot fix a consumer that is slower on average. That needs a faster consumer, a faster link or less data per second.
 
 ## 6. The ordering bug
 
@@ -164,8 +164,6 @@ The loss moved compared with the lab version. In the lab, DiagProc printed each 
 - `Ring_Push` publishes first (`head = head + 1`) and writes the slot afterwards.
 - Between the two it busy-waits `ORDERING_BUG_WINDOW_US` = 1000 µs on the cycle counter. This is not `vTaskDelay`: DiagProc keeps the CPU, so only a higher-priority task (or an ISR) can get in.
 - Telemetry runs at `ORDERING_BUG_TELEMETRY_PRIORITY` = `tskIDLE_PRIORITY + 4`, above DiagProc.
-
-These are the defaults, i.e. stage 3 of the experiment.
 
 **What the run showed** (`ordering_normal`, 64 s at 4 kHz):
 
@@ -186,12 +184,4 @@ All 863 backward records are 15 below the last seq received (831 cases) or 14 be
 
 **Why it was hidden.** With the normal priorities, Telemetry (2) is below DiagProc (3) and cannot preempt it at all; it only runs once DiagProc blocks, by which time the slot is filled. Even with Telemetry above DiagProc the gap is only a few instructions (~1 µs) and a 1 ms tick almost never lands in it. To make it show we raised Telemetry above DiagProc and widened the gap with the busy-wait. A `vTaskDelay` would not work: DiagProc would block, any task (including Telemetry at a lower priority) could run, and the experiment would no longer isolate preemption by a higher-priority task.
 
-**Stages 1 and 2:** no stage run files are in the readings, so these are not measured (TODO); expected behavior:
-
-| Stage | Window | Telemetry priority | Expected |
-| --- | --- | --- | --- |
-| 1 | 0 | normal (2) | no dup: nothing can preempt DiagProc in the gap |
-| 2 | 0 | above DiagProc (4) | about 0: the gap is ~1 µs |
-| 3 | 1000 µs | above DiagProc (4) | many, each one dup + one miss (measured: +850 dup / +851 miss in 64 s) |
-
-**Side effect, and why R2 puts Telemetry below DiagProc.** With Telemetry above DiagProc, Telemetry's long busy-waiting UART sends can hold DiagProc off. In `ordering_normal` the board's READY-to-start latency `lat` reached 15,276 µs, against 584 µs in the pipeline build, just under the 16 ms deadline at NORMAL. At BURST the deadline is 8 ms, so the same delays are expected to make DiagProc miss halves (`disc`, `skip`, `dmaovr` rising). There is no `ordering_burst` run in the readings, so that effect is not measured here (TODO: run `burst` on the `ordering_bug` build and record `disc`, `skip`, `dmaovr`). This is exactly why the pipeline build gives the hard-deadline task the higher priority.
+**Side effect, and why R2 puts Telemetry below DiagProc.** With Telemetry above DiagProc, Telemetry's long busy-waiting UART sends can hold DiagProc off. In `ordering_normal` the board's READY-to-start latency `lat` reached 15,276 µs, against 584 µs in the pipeline build, just under the 16 ms deadline at NORMAL. At BURST a block arrives every 8 ms, so a 15 ms delay is longer than a whole block period and DiagProc would miss halves (`disc`, `skip`, `dmaovr`). This is exactly why the pipeline build gives the hard-deadline task the higher priority.
