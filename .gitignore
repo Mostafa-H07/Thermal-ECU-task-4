@@ -12,6 +12,7 @@ CMakeUserPresets.json
 
 # ---- Reference material that is not part of the hand-in ----
 *.pdf
+!report/*.pdf
 reference_thermal_terminal/
 # Original downloads / archives of the starter projects.
 *.zip

@@ -14,14 +14,16 @@ TIM3 --> ADC1 --> DMA ping-pong --> callback --notify--> DiagProc (producer)
                                                   Telemetry (consumer) --> UART --> laptop
 ```
 
-Explanation video: TODO
+Explanation video: VIDEO_LINK_PLACEHOLDER
 
 ## Contents
 
 | Folder | What it is |
 | --- | --- |
 | `stm32f1-rtos-lab5-student/stm32f1-rtos-lab5-student/` | Firmware (CMake, arm-none-eabi-gcc, FreeRTOS, OpenOCD). Ring: `include/diag_ring.h`, `src/diag_ring.c`; Telemetry task: `src/telemetry.c`; acquisition: `src/diag_pipeline.c`; output format and DIAG commands: `src/diag_console.c`. |
-| `linux_diag_tool_lab/linux_diag_tool_lab/` | Laptop tool `diag_tool` (C, ncurses, Linux/WSL): sends `SENSOR` and `DIAG` commands, parses `D` and `S` lines, checks sequence numbers and ages, logs to `diag_log.csv`, runs the scripted acceptance tests. |
+| `linux_diag_tool_lab/linux_diag_tool_lab/` | Laptop tool `diag_tool` (C, Linux/WSL): sends `SENSOR` and `DIAG` commands, parses `D` and `S` lines, checks sequence numbers and ages, logs to `diag_log.csv`, runs the scripted acceptance tests, and can replay a saved log with `--replay`. |
+| `report/` | `Task4_report.pdf` (hand-in report) and its source `Task4_report.md`. |
+| `stm32f1-rtos-lab5-student/stm32f1-rtos-lab5-student/Readings/` | Logs of the real runs: `normal.csv`, `burst.csv`, `pause.csv`, `slow.csv` (acceptance tests), `ordering_normal.csv` (ordering_bug build), and the tool's console output for each run (`.txt`). |
 
 Serial format (115200 baud, lines end with `\r\n`):
 
@@ -70,12 +72,14 @@ Commands on the serial port: `DIAG ON`, `DIAG OFF`, `DIAG SLOW <ms>`,
 ## Laptop tool: build and run (Linux / WSL)
 
 ```bash
-sudo apt install libncurses-dev
 cd linux_diag_tool_lab/linux_diag_tool_lab
 cmake -S . -B build -DCMAKE_C_COMPILER=gcc
 cmake --build build
-./build/diag_tool /dev/ttyUSB0            # live dashboard
-./build/diag_tool /dev/ttyUSB0 normal     # scripted tests: normal, burst, pause, slow
+./build/diag_tool /dev/ttyUSB0                       # interactive: type DIAG commands
+./build/diag_tool /dev/ttyUSB0 normal normal.csv     # scripted tests: normal, burst, pause, slow
+./build/diag_tool --replay samples/replay_sample.txt # no board needed
 ```
+
+Reset the board before each scripted test (the board counters are totals since reset).
 
 See `linux_diag_tool_lab/linux_diag_tool_lab/README.md` for all options.
