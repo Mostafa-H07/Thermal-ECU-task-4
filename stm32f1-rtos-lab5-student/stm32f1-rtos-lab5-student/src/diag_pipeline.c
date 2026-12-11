@@ -58,7 +58,12 @@ static volatile BlockInfo blockInfo[2];
 
 static TaskHandle_t producerTask;
 static volatile bool enabled;
-static volatile uint32_t currentRateHz = DIAG_NORMAL_RATE_HZ;  /* [command] (BURST, next step) */
+/* Rate TIM3 is set to. The callback tags each block with it at completion.
+ * TIM3 applies a new rate at its next overflow (within one sample), early
+ * in the block that is filling, so that block is mostly at the new rate
+ * and gets the new tag.                                  [processing task] */
+static volatile uint32_t currentRateHz = DIAG_NORMAL_RATE_HZ;
+static uint32_t burstLastSeq;    /* seq of the last block counted in the burst. [processing task] */
 
 /* Callback-gap measurement state. All of it is written only by the DMA
  * callback; the results go to diagTrace.gapMinUs / gapMaxUs / measRateHz. */
@@ -214,6 +219,47 @@ static void ComputeStatistics(uint8_t half, DiagSummary *out)
     out->avg = (uint16_t)(sum / DIAG_BLOCK_SAMPLES);
 }
 
+static void SetSampleRate(uint32_t rateHz)
+{
+    currentRateHz = rateHz;
+    diagTrace.rateHz = rateHz;
+    Tim3_SetRate(rateHz);
+}
+
+/* DIAG BURST, run by DiagProc once per block it takes (seq = that block).
+ *
+ * A new request (burstRequests moved) starts, or restarts, a burst of
+ * DIAG_BURST_BLOCKS blocks. The block filling right now (seq + 1) is the
+ * first one tagged 8000, so blocks seq+1 .. seq+1250 make the burst.
+ * Blocks are counted by seq, not by how many DiagProc processed, so lost
+ * blocks (skip, disc) still count and the burst lasts exactly 1250 blocks.
+ * When the count reaches 0 (DiagProc has the 1250th block), the rate goes
+ * back to NORMAL and block 1251, filling now, is tagged 4000 again. */
+static void UpdateBurst(uint32_t seq)
+{
+    const uint32_t requests = diagTrace.burstRequests;
+    if (requests != diagTrace.burstHandled) {
+        diagTrace.burstHandled = requests;
+        diagTrace.burstBlocksLeft = DIAG_BURST_BLOCKS;
+        burstLastSeq = seq;
+        if (currentRateHz != DIAG_BURST_RATE_HZ) {
+            SetSampleRate(DIAG_BURST_RATE_HZ);
+        }
+        return;
+    }
+    if (diagTrace.burstBlocksLeft == 0U) {
+        return;                            /* No burst running. */
+    }
+    const uint32_t advanced = seq - burstLastSeq;
+    burstLastSeq = seq;
+    if (advanced >= diagTrace.burstBlocksLeft) {
+        diagTrace.burstBlocksLeft = 0U;
+        SetSampleRate(DIAG_NORMAL_RATE_HZ);
+    } else {
+        diagTrace.burstBlocksLeft = diagTrace.burstBlocksLeft - advanced;
+    }
+}
+
 /* Return the READY half, or -1 if none. At most one half is READY at a
  * time: every callback marks the finished half READY and the other FILLING. */
 static int FindReadyHalf(void)
@@ -246,6 +292,7 @@ static void ProcessingTask(void *argument)
             continue;                      /* Timeout or overwritten block. */
         }
         const uint8_t half = (uint8_t)found;
+        UpdateBurst(info.seq);             /* One register write at most. */
 
         const uint32_t start = CycleCounter_Now();
         const uint32_t latencyUs = CycleCounter_ToUs(start - info.stampCycles);
@@ -336,6 +383,13 @@ void DiagAcq_SetEnabled(bool on)
 bool DiagAcq_StartSpin(void)
 {
     return false;                          /* Polling variant only. */
+}
+
+/* Console (SensorRx) side of DIAG BURST: only steps the request counter. */
+bool DiagAcq_RequestBurst(void)
+{
+    diagTrace.burstRequests = diagTrace.burstRequests + 1U;
+    return true;
 }
 
 const char *DiagAcq_VariantName(void)

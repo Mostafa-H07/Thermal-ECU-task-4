@@ -12,7 +12,7 @@
  * DMA, so right after a pause the loss counters jump by a few blocks.
  * Each field has exactly one writer, named in the comment. */
 typedef struct {
-    uint32_t rateHz;               /* Current sample rate.        [command/producer] */
+    uint32_t rateHz;               /* Current sample rate.        [processing task (BURST), polling task] */
     uint32_t blockCount;           /* Blocks captured so far.     [DMA callback or polling task] */
     uint32_t printedBlocks;        /* D lines sent to the UART.   [Telemetry, or polling task] */
     uint32_t dmaOverruns;          /* DMA re-entered a half that was not FREE.   [DMA callback] */
@@ -40,6 +40,17 @@ typedef struct {
     uint32_t gapMaxUs;             /* Longest time between two DMA callbacks.    [DMA callback] */
     uint32_t measRateHz;           /* 64 samples / callback gap, ~1 s average.   [DMA callback] */
 
+    /* Task 4 R6: BURST. A request is a counter step, never a shared flag:
+     * DiagProc starts a burst when burstRequests != burstHandled. */
+    uint32_t burstRequests;        /* DIAG BURST commands received.              [command] */
+    uint32_t burstHandled;         /* burstRequests value already acted on.      [processing task] */
+    uint32_t burstBlocksLeft;      /* 8 kHz blocks still to go (0 = no burst).   [processing task] */
+    /* Task 4 R6: PAUSE. Same pattern: Telemetry starts a pause when
+     * pauseRequests changes, and ends it at pauseUntilTick. */
+    uint32_t pauseRequests;        /* DIAG PAUSE commands received.              [command] */
+    uint32_t pauseUntilTick;       /* Tick count at which the pause ends.        [command] */
+    uint32_t paused;               /* 1 while Telemetry skips the drain.         [Telemetry] */
+
     /* Polling variant only. */
     uint32_t measuredRateHz;       /* Samples actually taken in the last second. [polling task] */
     uint32_t minIntervalUs;        /* Shortest gap between two samples.          [polling task] */
@@ -54,6 +65,7 @@ extern volatile DiagTrace diagTrace;
 void DiagAcq_Start(void);
 void DiagAcq_SetEnabled(bool enabled);
 bool DiagAcq_StartSpin(void);          /* Polling variant only. */
+bool DiagAcq_RequestBurst(void);       /* Pipeline variants only (false otherwise). */
 const char *DiagAcq_VariantName(void);
 
 /* --- Console: UART output and DIAG commands (diag_console.c) ---------- */

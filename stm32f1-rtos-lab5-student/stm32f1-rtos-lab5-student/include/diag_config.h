@@ -10,6 +10,14 @@
 /* Limit for the fault-injection command DIAG SLOW <ms>. */
 #define DIAG_MAX_SLOW_MS         50UL
 
+/* Task 4 R6, overload commands.
+ * DIAG BURST: 8 kHz (one block every 8 ms) for exactly 1250 blocks = 10 s,
+ * then DiagProc switches back to NORMAL by itself.
+ * DIAG PAUSE <ms>: Telemetry stops reading the ring for that long. */
+#define DIAG_BURST_RATE_HZ       8000UL
+#define DIAG_BURST_BLOCKS        1250UL
+#define DIAG_MAX_PAUSE_MS        5000UL
+
 /* Task priorities (higher number = more urgent). Lab 4 tasks keep theirs:
  * ThermalControl = 1, SensorRx = 2. */
 #define DIAG_PRODUCER_PRIORITY   (tskIDLE_PRIORITY + 3U)

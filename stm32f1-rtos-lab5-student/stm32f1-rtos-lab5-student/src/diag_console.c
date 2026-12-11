@@ -20,6 +20,7 @@
 #include "CycleCounter.h"
 #include "Usart.h"
 #include "diag_config.h"
+#include "telemetry.h"
 #include "FreeRTOS.h"
 #include "queue.h"
 #include "task.h"
@@ -220,6 +221,17 @@ bool DiagConsole_HandleLine(const char *line)
     } else if (strcmp(cmd, "SPIN") == 0) {
         if (!DiagAcq_StartSpin()) {
             QueueReply("ERR DIAG SPIN only in polling variant", "");
+            return true;
+        }
+    } else if (strcmp(cmd, "BURST") == 0) {
+        /* Only steps burstRequests; DiagProc starts (or restarts) the burst. */
+        if (!DiagAcq_RequestBurst()) {
+            QueueReply("ERR DIAG BURST only in pipeline", "");
+            return true;
+        }
+    } else if (strncmp(cmd, "PAUSE ", 6U) == 0 && ParseNumber(cmd + 6, DIAG_MAX_PAUSE_MS, &value)) {
+        if (!Telemetry_RequestPause(value)) {
+            QueueReply("ERR DIAG PAUSE only in pipeline", "");
             return true;
         }
     } else {

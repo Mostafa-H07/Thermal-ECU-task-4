@@ -139,6 +139,11 @@ bool DiagAcq_StartSpin(void)
     return true;
 }
 
+bool DiagAcq_RequestBurst(void)
+{
+    return false;                          /* Task 4 BURST: pipeline variants only. */
+}
+
 const char *DiagAcq_VariantName(void)
 {
     return "polling";

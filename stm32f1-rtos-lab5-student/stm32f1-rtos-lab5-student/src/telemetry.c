@@ -105,6 +105,42 @@ static void SendStatus(void)
     DiagConsole_SendStatus(&status);
 }
 
+/* PAUSE state. The console never writes `paused`: it writes the deadline,
+ * then steps pauseRequests. Telemetry notices the step and owns the rest.
+ * At boot pauseRequests == pauseSeen == 0, so the board is not paused.
+ * The deadline is only compared while a pause runs (at most 5 s), so the
+ * signed compare is always far from the tick counter's wrap ambiguity. */
+static TaskHandle_t telemetryTask;   /* Set once in Telemetry_Start. */
+static uint32_t pauseSeen;           /* Last pauseRequests acted on. [Telemetry] */
+
+/* True if the ring may be drained in this pass. */
+static bool UpdatePause(TickType_t now)
+{
+    const uint32_t requests = diagTrace.pauseRequests;   /* Read before the deadline. */
+    if (requests != pauseSeen) {
+        pauseSeen = requests;
+        diagTrace.paused = 1U;                           /* Ended below if PAUSE 0. */
+    }
+    if (diagTrace.paused != 0U
+        && (int32_t)(now - (TickType_t)diagTrace.pauseUntilTick) >= 0) {
+        diagTrace.paused = 0U;
+    }
+    return diagTrace.paused == 0U;
+}
+
+bool Telemetry_RequestPause(uint32_t ms)
+{
+    if (telemetryTask == NULL) {
+        return false;                                    /* Polling variant. */
+    }
+    /* Deadline first, then the request step: when Telemetry sees the new
+     * request, the matching deadline is already in place. */
+    diagTrace.pauseUntilTick = (uint32_t)(xTaskGetTickCount() + pdMS_TO_TICKS(ms));
+    __DMB();
+    diagTrace.pauseRequests = diagTrace.pauseRequests + 1U;
+    return true;
+}
+
 static void TelemetryTask(void *argument)
 {
     (void)argument;
@@ -118,17 +154,18 @@ static void TelemetryTask(void *argument)
 
         DiagConsole_SendReplies();
 
-        /* ---- PAUSE check goes here (DIAG PAUSE <ms>, next step) ----------
+        /* ---- PAUSE (DIAG PAUSE <ms>) -------------------------------------
          * While paused, skip ONLY the drain below; replies (above) and the
          * S line (below) keep going, so the ring visibly fills up. */
-
-        /* Drain. At most RING_SIZE records per pass: when the consumer is
-         * slower than the producer (DIAG SLOW 20) the ring never empties,
-         * and an unbounded loop would starve the replies and the S line. */
-        DiagRecord rec;
-        for (uint32_t n = 0U; n < RING_SIZE && Ring_Pop(&diagRing, &rec); ++n) {
-            CheckSequence(rec.seq);
-            SendRecord(&rec);
+        if (UpdatePause(xTaskGetTickCount())) {
+            /* Drain. At most RING_SIZE records per pass: when the consumer is
+             * slower than the producer (DIAG SLOW 20) the ring never empties,
+             * and an unbounded loop would starve the replies and the S line. */
+            DiagRecord rec;
+            for (uint32_t n = 0U; n < RING_SIZE && Ring_Pop(&diagRing, &rec); ++n) {
+                CheckSequence(rec.seq);
+                SendRecord(&rec);
+            }
         }
 
         /* Once per second. The signed compare stays right across the tick
@@ -149,6 +186,6 @@ void Telemetry_Start(void)
 {
     const BaseType_t created = xTaskCreate(TelemetryTask, "Telemetry",
                                            DIAG_TELEMETRY_STACK_WORDS, NULL,
-                                           DIAG_TELEMETRY_PRIORITY, NULL);
+                                           DIAG_TELEMETRY_PRIORITY, &telemetryTask);
     configASSERT(created == pdPASS);
 }
