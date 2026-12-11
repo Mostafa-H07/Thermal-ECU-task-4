@@ -1,0 +1,28 @@
+# ---- Build output (both projects) ----
+build/
+Build/
+cmake-build-*/
+
+# ---- Per-user / IDE ----
+CMakeUserPresets.json
+.idea/
+.run/
+.vscode/
+*.iml
+
+# ---- Reference material that is not part of the hand-in ----
+*.pdf
+reference_thermal_terminal/
+# Original downloads / archives of the starter projects.
+*.zip
+
+# ---- Scratch and temporary files ----
+scratch/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
